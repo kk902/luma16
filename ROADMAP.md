@@ -1,5 +1,7 @@
 # Roadmap · 开发路线
 
+[项目总纲与验收指标](plans/PROJECT.zh-CN.md) · [LEP template](plans/LEP.md)
+
 | Stage | Deliverable | Status |
 |---|---|---|
 | 0.1 | Original seven-slot clauses and letter codec | released |
