@@ -18,3 +18,5 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m unittest discover -s tests -v
       - run: python -m tools.report
+      - run: python -m tools.site --check
+      - run: node --check docs/app.js
