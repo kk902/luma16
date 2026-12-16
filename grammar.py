@@ -8,7 +8,7 @@ ORDER = {
     "context": ("context", "value", "clause"),
     "owner": ("owner", "possessor", "possessed"),
     "relative": ("relative", "condition", "head"),
-    "embedded": ("embedded", "clause"),
+    "embedded": ("embedded", "clause", "end"),
     "quantity": ("quantity", "measure", "qualities", "head"),
     "greeting": ("greeting",),
     "verb": ("command", "subject", "tense", "negation", "aspect", "voice",
@@ -90,7 +90,10 @@ class Parser:
             return dict(relative=mark, condition=condition, head=self.nominal())
         mark = self.take("embedded", "quote")
         if mark:
-            return dict(embedded=mark, clause=self.clause())
+            node = dict(embedded=mark, clause=self.clause())
+            if self.take("boundary"):
+                node["end"] = "u"
+            return node
         atom = self.take("pronoun", "name", "number")
         if atom:
             if atom == "la":

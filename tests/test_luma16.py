@@ -34,6 +34,7 @@ class LanguageTest(unittest.TestCase):
                 "owner": "mi luki {} yu tomo", "plural": "mi luki {} tomo",
                 "embedded": "mi sena {} mi ama yu", "quote": "mi hepu {} mi ama yu",
                 "relative": "mi luki {} la ama mi huma", "command": "{} ama mi",
+                "boundary": "mi sena ke yu ama mi {} ka",
                 "voice": "mi {} ama yu", "digit": "mi luki {} tomo",
                 "measure": "mi luki tuli {} aku", "greeting": "{}",
             }

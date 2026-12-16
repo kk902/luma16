@@ -1,10 +1,14 @@
 # Luma16
 
+[下载离线站与数据集](https://github.com/kk902/luma16/releases/tag/v1.0.0) · [实时语法实验室](https://kk902.github.io/luma16/#lab) · [听辨和记忆测验](https://kk902.github.io/luma16/#study)
+
+在实验室输入 **yu sena ke ta ama mi u ka**（你知道那个人爱我吗？）。删去 **u** 再解析，疑问移入内层（你知道那个人是否爱我）。比较两棵语法树中的 question 字段。
+
 [在线学习站](https://kk902.github.io/luma16/) · [全部项目大纲](plans/PROJECT.zh-CN.md) · [版本路线图](ROADMAP.md) · [实测结果](benchmarks/README.md)
 
-**v0.8** 提供 8 节双语课程、词典、跟读和练习。[翻译工具](spec/bridge.md)支持对照语料和受控句型。其他合规句子可用 Python 查看逐词释义。网站也可以[离线使用](lessons/README.md)。
+**v1.0** 提供 8 节双语课程、词典、跟读和练习。[翻译工具](spec/bridge.md)支持对照语料和受控句型。其他合规句子可用 Python 查看逐词释义。网站也可以[离线使用](lessons/README.md)。
 
-[English](README.md) · [双语规范](spec/v0.8.md) · [词典](dictionary/words.tsv) · [参与贡献](CONTRIBUTING.md)
+[English](README.md) · [双语规范](spec/v1.0.md) · [词典](dictionary/words.tsv) · [参与贡献](CONTRIBUTING.md)
 
 **16 个字母，一门供人和 AI 使用的实验性开放语言。**
 
@@ -36,7 +40,7 @@ yu    pa           no      tu      sula   luma-puka  ka
 
 新词的中心在右边。学会 **lesa**（学习）、**tika**（教）、**huma**（人），就能看懂 **lesa-huma**（学习者）和 **tika-huma**（老师）。
 
-v0.8 收录 2,048 个基础词根、32 个复合词和 [128 条英汉对照例句](corpus/examples.tsv)。普通词使用词典拼写，词间一个空格，句末不加标点。专名用 @，数值用 #。
+v1.0 收录 2,048 个基础词根、32 个复合词、1 个从句边界标记和 [176 条英汉对照例句](corpus/examples.tsv)。普通词使用词典拼写，词间一个空格，句末不加标点。专名用 @，数值用 #。
 
 ## 试着开口
 
@@ -73,4 +77,4 @@ python3 -m unittest discover -s tests -v
 
 每个字母能用 4 位表示。词界和补位仍有开销，要比较整句才知道能省多少空间。学习速度、听辨准确率和模型消耗的 token 数都需要单独测试。欢迎按[实验计划](CONTRIBUTING.md#experiments)提交结果。
 
-v0.8.0 为实验版本，词表和编码可能调整。仓库采用 [MIT 许可证](LICENSE)。
+[1.x 兼容承诺](spec/v1.0.md)涵盖编号、语法与编码。仓库采用 [MIT 许可证](LICENSE)。

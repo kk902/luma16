@@ -1,0 +1,266 @@
+[
+  {
+    "text": "mi ama yu",
+    "hex": "028203080002d4",
+    "packet": {
+      "schema": "luma16/1",
+      "tree": {
+        "subject": "R0000",
+        "tense": null,
+        "negation": null,
+        "aspect": null,
+        "verb": "R0008",
+        "object": "R0001",
+        "question": null
+      }
+    }
+  },
+  {
+    "text": "mi pa luki fali-mona",
+    "hex": "0282025004b47284f0b2048390",
+    "packet": {
+      "schema": "luma16/1",
+      "tree": {
+        "subject": "R0000",
+        "tense": "R0003",
+        "negation": null,
+        "aspect": null,
+        "verb": "R0011",
+        "object": "C0000",
+        "question": null
+      }
+    }
+  },
+  {
+    "text": "yu sena ke ta ama mi ka",
+    "hex": "02d404a1900271026003080002820270",
+    "packet": {
+      "schema": "luma16/1",
+      "tree": {
+        "subject": "R0001",
+        "tense": null,
+        "negation": null,
+        "aspect": null,
+        "verb": "R0013",
+        "object": {
+          "embedded": "R0051",
+          "clause": {
+            "subject": "R0002",
+            "tense": null,
+            "negation": null,
+            "aspect": null,
+            "verb": "R0008",
+            "object": "R0000",
+            "question": "R0007"
+          }
+        },
+        "question": null
+      }
+    }
+  },
+  {
+    "text": "yu sena ke ta ama mi u ka",
+    "hex": "02d404a19002710260030800028201400270",
+    "packet": {
+      "schema": "luma16/1",
+      "tree": {
+        "subject": "R0001",
+        "tense": null,
+        "negation": null,
+        "aspect": null,
+        "verb": "R0013",
+        "object": {
+          "embedded": "R0051",
+          "clause": {
+            "subject": "R0002",
+            "tense": null,
+            "negation": null,
+            "aspect": null,
+            "verb": "R0008",
+            "object": "R0000",
+            "question": null
+          },
+          "end": "G0000"
+        },
+        "question": "R0007"
+      }
+    }
+  },
+  {
+    "text": "yu sena ke ta ama mi ka u ka",
+    "hex": "02d404a190027102600308000282027001400270",
+    "packet": {
+      "schema": "luma16/1",
+      "tree": {
+        "subject": "R0001",
+        "tense": null,
+        "negation": null,
+        "aspect": null,
+        "verb": "R0013",
+        "object": {
+          "embedded": "R0051",
+          "clause": {
+            "subject": "R0002",
+            "tense": null,
+            "negation": null,
+            "aspect": null,
+            "verb": "R0008",
+            "object": "R0000",
+            "question": "R0007"
+          },
+          "end": "G0000"
+        },
+        "question": "R0007"
+      }
+    }
+  },
+  {
+    "text": "mi li @小林",
+    "hex": "00056d69206c692040e5b08fe69e97",
+    "packet": {
+      "schema": "luma16/1",
+      "tree": {
+        "subject": "R0000",
+        "tense": null,
+        "negation": null,
+        "aspect": null,
+        "verb": "R0060",
+        "object": "@小林",
+        "question": null
+      }
+    }
+  },
+  {
+    "text": "mo #18:30 feta fu lofi",
+    "hex": "00056d6f202331383a33302066657461206675206c6f6669",
+    "packet": {
+      "schema": "luma16/1",
+      "tree": {
+        "context": "R1023",
+        "value": "#18:30",
+        "clause": {
+          "subject": "R0160",
+          "tense": "R0004",
+          "negation": null,
+          "aspect": null,
+          "verb": "R0722",
+          "object": null,
+          "question": null
+        }
+      }
+    }
+  },
+  {
+    "text": "he mi pa sula la puka li pofa",
+    "hex": "02e10282025004a4b002b004547002b20453f0",
+    "packet": {
+      "schema": "luma16/1",
+      "tree": {
+        "subject": {
+          "relative": "R0052",
+          "condition": {
+            "subject": "R0000",
+            "tense": "R0003",
+            "negation": null,
+            "aspect": null,
+            "verb": "R0017",
+            "object": "R0053",
+            "question": null
+          },
+          "head": "R0027"
+        },
+        "tense": null,
+        "negation": null,
+        "aspect": null,
+        "verb": "R0060",
+        "object": "R0201",
+        "question": null
+      }
+    }
+  },
+  {
+    "text": "se yu kama aku mi fu pana aku",
+    "hex": "02a102d4047080030740028202f4045090030740",
+    "packet": {
+      "schema": "luma16/1",
+      "tree": {
+        "link": "R0054",
+        "left": {
+          "subject": "R0001",
+          "tense": null,
+          "negation": null,
+          "aspect": null,
+          "verb": "R0012",
+          "object": "R0021",
+          "question": null
+        },
+        "right": {
+          "subject": "R0000",
+          "tense": "R0004",
+          "negation": null,
+          "aspect": null,
+          "verb": "R0018",
+          "object": "R0021",
+          "question": null
+        }
+      }
+    }
+  },
+  {
+    "text": "pe no mehi yupu",
+    "hex": "025102930481e204d454",
+    "packet": {
+      "schema": "luma16/1",
+      "tree": {
+        "subject": null,
+        "tense": null,
+        "negation": "R0006",
+        "aspect": null,
+        "verb": "R0221",
+        "object": "R0169",
+        "question": null,
+        "command": "R0046"
+      }
+    }
+  },
+  {
+    "text": "mi kama tuli lita aku",
+    "hex": "02820470800464b204b260030740",
+    "packet": {
+      "schema": "luma16/1",
+      "tree": {
+        "subject": "R0000",
+        "tense": null,
+        "negation": null,
+        "aspect": null,
+        "verb": "R0012",
+        "object": {
+          "quantity": [
+            "R0068"
+          ],
+          "measure": "R0078",
+          "qualities": [],
+          "head": "R0021"
+        },
+        "question": null
+      }
+    }
+  },
+  {
+    "text": "puka pa wa kutu tika-huma",
+    "hex": "045470025002c004746484627004e480",
+    "packet": {
+      "schema": "luma16/1",
+      "tree": {
+        "subject": "R0027",
+        "tense": "R0003",
+        "negation": null,
+        "aspect": null,
+        "verb": "R0019",
+        "object": "C0004",
+        "question": null,
+        "voice": "R0047"
+      }
+    }
+  }
+]

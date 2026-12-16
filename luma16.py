@@ -1,4 +1,4 @@
-"""Luma16 v0.8 reference grammar and binary codec, Python 3.9+."""
+"""Luma16 v1.0 reference grammar and binary codec, Python 3.9+."""
 import argparse
 import csv
 import json
@@ -7,6 +7,7 @@ from pathlib import Path
 
 from grammar import Parser, flatten
 
+__version__ = "1.0.0"
 ROOT = Path(__file__).resolve().parent
 LETTERS = "aeiouptkmnslwyhf"
 WORD = re.compile(rf"[{LETTERS}]+(?:-[{LETTERS}]+)*")
@@ -94,6 +95,7 @@ def decode(data):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--version", action="version", version=__version__)
     cli.add_argument("action", choices=["parse", "encode", "decode", "lookup", "search"])
     cli.add_argument("text", help="quoted clause, hexadecimal bytes or dictionary form")
     args = cli.parse_args()

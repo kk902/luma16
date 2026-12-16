@@ -17,8 +17,11 @@ def report():
         totals["clauses"] += 1
         totals["utf8_bytes"] += len(text.encode())
         totals["wire_bytes"] += len(data)
-        roots = [root for word in text.split() if word in WORDS for root in word.split("-")]
+        roots = [root for word in text.split() if word in WORDS and WORDS[word]["kind"] != "boundary" for root in word.split("-")]
         counts.update(roots)
+        if "u" in text.split():
+            totals["scope_clauses"] += 1
+            continue
         if data.startswith(b"\x00"):
             totals["literal_clauses"] += 1
             continue
@@ -28,7 +31,8 @@ def report():
         for width in (11, 12):
             totals[f"indices_only_{width}bit_bytes"] += len(pack(ids, width))
     return dict(totals, distinct_roots_in_corpus=len(counts),
-                roots=sum("-" not in w for w in WORDS),
+                roots=sum(r["id"].startswith("R") for r in WORDS.values()),
+                boundaries=sum(r["id"].startswith("G") for r in WORDS.values()),
                 compounds=sum("-" in w for w in WORDS))
 
 

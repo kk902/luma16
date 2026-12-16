@@ -1,10 +1,14 @@
 # Luma16
 
+[Download v1.0](https://github.com/kk902/luma16/releases/tag/v1.0.0) · [Live parser](https://kk902.github.io/luma16/#lab) · [Listening and recall](https://kk902.github.io/luma16/#study)
+
+Try **yu sena ke ta ama mi u ka** in the lab. Remove **u** to move the question inside the embedded clause. Compare the question fields in the two trees.
+
 [Open learning studio](https://kk902.github.io/luma16/) · [Offline guide](lessons/README.md) · [Project outline](plans/PROJECT.zh-CN.md) · [Evaluation](benchmarks/README.md)
 
-**v0.8** adds 2,048 total roots, eight bilingual lessons and [controlled translation](spec/bridge.md). The browser runs locally. Translation matches examples and selected patterns. The Python interface also returns token glosses for unfamiliar grammatical sentences.
+**v1.0** ships a stable core, eight bilingual lessons and [controlled translation](spec/bridge.md). The browser runs locally. Translation matches examples and selected patterns. The Python interface also returns token glosses for unfamiliar grammatical sentences.
 
-[中文](README.zh-CN.md) · [Specification](spec/v0.8.md) · [Dictionary](dictionary/words.tsv) · [Contribute](CONTRIBUTING.md)
+[中文](README.zh-CN.md) · [Specification](spec/v1.0.md) · [Dictionary](dictionary/words.tsv) · [Contribute](CONTRIBUTING.md)
 
 **16 letters. One language. For humans and AI.**
 
@@ -36,7 +40,7 @@ yu        pa             no          tu        sula  luma-puka   ka
 you       past           not         ongoing   read  textbook    ?
 ```
 
-The [parallel corpus](corpus/examples.tsv) has 128 examples. The dictionary contains 2,048 roots and 32 compounds. Try combining **lesa** (learn), **tika** (teach) and **huma** (person).
+The [parallel corpus](corpus/examples.tsv) has 176 examples. The dictionary contains 2,048 roots, 32 compounds and one boundary marker. Try combining **lesa** (learn), **tika** (teach) and **huma** (person).
 
 ## A first conversation
 
@@ -81,6 +85,6 @@ The parser checks word order and dictionary membership. It handles coordination,
 
 ## What we want to measure
 
-The v0.8.0 prototype uses 16 letters so two letter codes fit in a byte. Boundaries and padding cost space. Compare a complete message with UTF-8 before claiming savings. Learning speed, listening accuracy and model token counts remain open questions. See the [experiment plan](CONTRIBUTING.md#experiments).
+The 1.0 codec uses 16 letters so two letter codes fit in a byte. Boundaries and padding cost space. Compare a complete message with UTF-8 before claiming savings. Learning speed, listening accuracy and model token counts remain open questions. See the [experiment plan](CONTRIBUTING.md#experiments).
 
-[MIT license](LICENSE) · Experimental vocabulary and wire format may change before 1.0.
+[MIT license](LICENSE) · [Compatibility policy](spec/v1.0.md)

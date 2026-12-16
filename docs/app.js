@@ -16,7 +16,7 @@ const button = (id,title,cls="") => '<button class="'+cls+'" id="'+id+'">'+title
 
 function learn(){
  const current=units[unit], ids=current.phrases, phrase=examples[ids[line]];
- $("app").innerHTML=intro("Luma16 / 01",t("今天，学一句 Luma16","Your first words in Luma16"),t("从问候开始，跟着对话练习语序。","Start with a greeting and build your way up to clauses."))+
+ $("app").innerHTML=intro("Luma16 · v1.0 / 01",t("今天，学一句 Luma16","Your first words in Luma16"),t("从问候开始，跟着对话练习语序。","Start with a greeting and build your way up to clauses."))+
  '<div class="board"><div class="hero">'+art+'<div class="kicker">UNIT 0'+(unit+1)+' / '+current[lang]+'</div>'+
  '<div><strong>'+phrase.luma+'</strong><h2>'+phrase[lang]+'</h2></div><div class="row">'+button("back","←","alt")+
  '<small>'+(line+1)+' / '+ids.length+'</small>'+button("next",t("下一句 →","Next →"))+button("detail",t("拆解","Explore"),"alt right")+
@@ -63,10 +63,14 @@ function wordList(term=""){
    if($("more"))$("more").onclick=()=>{limit+=24;search()};
    document.querySelectorAll("[data-word]").forEach(b=>b.onclick=()=>{
      const w=byForm.get(b.dataset.word), components=w.form.split("-");
-     const ex=examples.find(r=>r.luma.split(" ").includes(w.form));
+     const ex=examples.find(r=>r.luma.split(" ").includes(w.form))||
+       examples.find(r=>r.luma.split(/[ -]/).includes(w.form));
+     const practice=window.LUMA.drills[w.form];
      $("worddetail").innerHTML='<section class="panel stack"><h2>'+w.form+' · '+w.ipa+'</h2><p>'+w.zh+' / '+w.en+'</p>'+
        (components.length>1?'<div>'+components.map(c=>c+' ('+byForm.get(c)[lang]+')').join(" + ")+' · '+relations[w.form].join(", ")+'</div>':"")+
-       (ex?'<div>'+ex.luma+' · '+ex[lang]+'</div>':"")+'</section>';
+       (ex?'<div>'+ex.luma+' · '+ex[lang]+'</div>':'<div>'+t("句型练习","Syntax drill")+' · '+practice+'</div>')+
+       button("inspectWord",t("查看语法树","Inspect grammar"))+'</section>';
+     $("inspectWord").onclick=()=>{location.hash=ex?"lab/"+examples.indexOf(ex):"lab/"+w.form};
      $("worddetail").scrollIntoView({block:"nearest"});
    });
  }
@@ -106,19 +110,43 @@ function translate(){
  choose();
 }
 
-function lab(i){
- $("app").innerHTML=intro("Luma16 / 04",t("声音与编码","Sound and code"),t("按行跟读，再选择例句查看语法树和实际字节。","Read along row by row. Inspect the grammar and encoded bytes of a sample."))+
- '<div class="board"><div class="panel stack"><h2>'+t("例句分析","Inspect a sentence")+'</h2><select id="sample" aria-label="Example">'+examples.map((r,j)=>'<option value="'+j+'">'+r.luma+'</option>').join("")+'</select><div id="syntax" class="stack"></div></div>'+
+function lab(i,form){
+ const codec=createCodec(window.LUMA);
+ $("app").innerHTML=intro("Luma16 / 04",t("声音与编码","Sound and code"),t("输入自己的句子，试试末尾的 u ka 和 ka 有什么区别。","Try changing the final u ka to ka and inspect the question scope."))+
+ '<div class="board"><div class="panel stack"><h2>'+t("实时语法分析","Live grammar")+'</h2><select id="sample" aria-label="Example">'+examples.map((r,j)=>'<option value="'+j+'">'+r.luma+'</option>').join("")+'</select>'+
+ '<form class="stack" id="parseForm"><input id="edit" aria-label="Luma16" spellcheck="false" autocomplete="off" autocapitalize="none"><div class="row">'+button("runparse",t("分析并编码","Parse and encode"),"primary")+'</div></form>'+
+ '<label for="frame">HEX</label><textarea id="frame" rows="3" spellcheck="false"></textarea>'+button("decode",t("从字节还原","Decode bytes"))+
+ '<div id="syntax" class="stack" aria-live="polite"></div></div>'+
  '<div class="panel stack"><h2>'+t("60 个音节","60 syllables")+'</h2><audio controls src="syllables.wav"></audio><small>'+t("合成示范音 · 以 IPA 为准","Synthetic drill · check IPA")+'</small><div class="sound">'+sounds.map(s=>'<span>'+s+'</span>').join("")+'</div></div></div>';
- $("sample").value=String(Number.isInteger(i)&&examples[i]?i:0);
- function update(){
-   const r=examples[Number($("sample").value)];
-   $("syntax").innerHTML='<b>'+r[lang]+'</b><div class="row">'+r.luma.split(" ").map(w=>'<span class="tag">'+w+' · '+(byForm.get(w)?.[lang]||"literal")+'</span>').join("")+'</div>'+
-      '<small>UTF-8 · '+new TextEncoder().encode(r.luma).length+' B &nbsp; Luma16 · '+r.hex.length/2+' B</small><pre>'+r.hex.match(/../g).join(" ")+'</pre><pre>'+JSON.stringify(r.tree,null,2)+'</pre>';
+ const el=(tag,value,cls="")=>{
+   const n=document.createElement(tag);
+   n.textContent=value;n.className=cls;return n;
+ };
+ function inspect(fromHex){
+   const panel=$("syntax");panel.replaceChildren();
+   try{
+     const text=fromHex?codec.decode($("frame").value):$("edit").value;
+     const tree=codec.parse(text), hex=codec.encode(text);
+     $("edit").value=text;$("frame").value=hex.match(/../g).join(" ");
+     const match=examples.find(r=>r.luma===text)||rules.find(r=>r.luma===text);
+     if(match)panel.append(el("b",match[lang]));
+     const chips=el("div","","row");
+     for(const w of text.split(" "))chips.append(el("span",w+" · "+(byForm.get(w)?.[lang]||"literal"),"tag"));
+     panel.append(chips,el("small","UTF-8 · "+new TextEncoder().encode(text).length+" B    Luma16 · "+hex.length/2+" B"),el("pre",JSON.stringify(tree,null,2)));
+   }catch(e){
+     if(!fromHex)$("frame").value="";
+     panel.append(el("p",t("无法解析，请检查词形或语序。","Check the input. ")+e.message,"error"));
+   }
  }
- $("sample").onchange=update;update();
+ $("sample").value=String(Number.isInteger(i)&&examples[i]?i:examples.findIndex(r=>r.luma==="yu sena ke ta ama mi u ka"));
+ $("sample").onchange=()=>{$("edit").value=examples[Number($("sample").value)].luma;inspect(false)};
+ $("parseForm").onsubmit=e=>{e.preventDefault();inspect(false)};
+ $("decode").onclick=()=>inspect(true);
+ $("sample").onchange();
+ if(Object.hasOwn(window.LUMA.drills,form)){
+   $("edit").value=window.LUMA.drills[form];inspect(false);
+ }
 }
-
 function route(){
  stopStudyAudio();
  const [page,id]=location.hash.slice(1).split("/");
@@ -129,7 +157,7 @@ function route(){
  if(tab==="words")wordList();
  else if(tab==="translate")translate();
  else if(tab==="study")study();
- else if(tab==="lab")lab(Number(id));
+ else if(tab==="lab")lab(Number(id),id);
  else learn();
  window.scrollTo(0,0);
 }

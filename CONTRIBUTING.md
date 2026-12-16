@@ -2,7 +2,7 @@
 
 Start with a small change. A useful first contribution is a sentence that tests a confusing distinction.
 
-1. Check [the spec](spec/v0.8.md). Discuss changes to particles, the alphabet or the byte format in an issue with a concrete example and migration plan.
+1. Check [the spec](spec/v1.0.md). Discuss changes to particles, the alphabet or the byte format in an issue with a concrete example and migration plan.
 2. Add a unique form and two glosses to [words.tsv](dictionary/words.tsv). Keep literal tabs. Register the roots before adding a compound.
 3. Add a natural example in [examples.tsv](corpus/examples.tsv). Include English and Chinese translations. Explain possible alternate readings in the pull request.
 4. Run `python3 -m unittest discover -s tests -v`. For grammar changes include both accepted and rejected examples. Update both READMEs when changing the quick start.

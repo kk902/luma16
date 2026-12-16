@@ -1,4 +1,4 @@
-# v0.6 · Language tools / 程序接口
+# v1.0 · Language tools / 程序接口
 
 Run at repository root with Python 3.9+. No network or API key is required.
 
@@ -11,7 +11,7 @@ python3 -m tools.bridge meaning "se yu kama aku mi fu pana aku"
 python3 -m tools.bridge compose "puka contents tomo"
 ```
 
-**Translation.** The three columns are Luma16, English and Chinese. Parallel examples have priority for the same source and Luma form. Controlled templates combine subjects, selected verb/object pairs, future, negation and questions. Matching a template is not evidence of fluency. Multiple Luma readings return options. Other valid Luma sentences return token glosses. Unsupported Chinese or English raises ValueError.
+**Translation.** The three columns are Luma16, English and Chinese. Parallel examples have priority for the same source and Luma form. Controlled templates combine subjects, selected verb/object pairs, past or future tense, negation and questions. Matching a template is not evidence of fluency. Multiple Luma readings return options. Other valid Luma sentences return token glosses. Unsupported Chinese or English raises ValueError.
 
 **翻译范围。** corpus 来自对照语料，rule 是受控模板，ambiguous 返回多个候选，gloss 只列出逐词含义。Luma16 输入保留大小写、空格和字面量。英汉输入忽略末尾常见标点，问句由词序或“吗”等标记区分。任意自由文本不在支持范围内。
 

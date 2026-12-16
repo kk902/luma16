@@ -15,7 +15,7 @@ LANGS = ("luma", "zh", "en")
 def tokens(text):
     parse(text)
     return [{"form": w, "id": WORDS[w]["id"],
-             "roots": [WORDS[r]["id"] for r in w.split("-")],
+             "roots": [] if w == "u" else [WORDS[r]["id"] for r in w.split("-")],
              "syllables": [split(r) for r in w.split("-")]}
             if w in WORDS else {"literal": w} for w in text.split()]
 
@@ -58,30 +58,42 @@ def compose(modifier, relation, head):
 
 # Closed verb/object sets prevent arbitrary cross-products such as drinking a door.
 FRAMES = {
+    "kiso": "kohi kopa aku luwe nulu sanu fofi", "kutu": "wamu puka",
+    "tona": "kohi kopa nulu kula fofi", "ili": "pomi",
     "inu": "aku kafe luwe", "eta": "pomi hafi nami", "leha": "pomi puka kafe luwe hafi",
-    "kama": "aku kafe luwe pomi puka hafi", "sula": "puka nuta-puka luma-puka",
+    "kama": "aku kafe luwe pomi puka hafi kopa sanu kohi", "sula": "puka nuta-puka luma-puka",
     "tama": "yupu puka", "mehi": "yupu puka", "lesa": "luma",
     "sami": "mi yu", "nifa": "mi yu", "ama": "mi yu", "yuya": "kafe luwe pomi",
 }
-ARTICLES = {"pomi": "an apple", "puka": "the book", "luma": "a language",
+ARTICLES = {"kohi": "a map", "kopa": "a ticket", "wamu": "an email",
+            "nulu": "the passport", "sanu": "a room", "fofi": "the key",
+            "kula": "the suitcase", "pomi": "an apple", "puka": "the book", "luma": "a language",
             "nuta-puka": "the dictionary", "luma-puka": "the language textbook",
             "yupu": "the door", "mi": "me"}
 SUBJECTS = {"mi": "I", "yu": "you", "pi": "we", "si": "they"}
 
 
+PAST = dict(kiso="needed", kutu="wrote", tona="found", ili="washed",
+            inu="drank", eta="ate", leha="bought", kama="wanted",
+            sula="read", tama="opened", mehi="closed", lesa="learned",
+            sami="understood", nifa="helped", ama="loved", yuya="liked")
+
+
 def patterns():
-    for (v, objects), (s, subject), future, negative, question in product(
-            FRAMES.items(), SUBJECTS.items(), (False, True), (False, True), (False, True)):
+    for (v, objects), (s, subject), tense, negative, question in product(
+            FRAMES.items(), SUBJECTS.items(), ("", "fu", "pa"), (False, True), (False, True)):
         for obj in objects.split():
             if s == obj:
                 continue
-            luma = " ".join(filter(None, [s, future and "fu", negative and "no", v,
-                                           obj, question and "ka"]))
-            aux = "will" if future else "do" if negative or question else ""
+            luma = " ".join(filter(None, [s, tense, negative and "no", v, obj, question and "ka"]))
+            past = tense == "pa"
+            aux = "will" if tense == "fu" else ("did" if past else "do") if negative or question else ""
             prefix = [aux, subject] if question else [subject, aux]
-            en = " ".join(filter(None, prefix + [negative and "not", WORDS[v]["en"],
+            action = PAST[v] if past and not aux else WORDS[v]["en"]
+            en = " ".join(filter(None, prefix + [negative and "not", action,
                                                    ARTICLES.get(obj, WORDS[obj]["en"])]))
-            zh = (WORDS[s]["zh"] + ("将" if future else "") + ("不" if negative else "")
+            zh = (WORDS[s]["zh"] + {"": "", "fu": "将", "pa": "之前"}[tense]
+                  + (("没有" if past else "不") if negative else "")
                   + WORDS[v]["zh"] + WORDS[obj]["zh"] + ("吗？" if question else "。"))
             yield dict(luma=luma, en=en[0].upper() + en[1:] + ("?" if question else "."), zh=zh)
 
