@@ -1,0 +1,55 @@
+# Luma16
+
+[English](README.md) · [双语规范](spec/v0.1.md) · [词典](dictionary/words.tsv) · [参与贡献](CONTRIBUTING.md)
+
+**16 个字母，一门供人和 AI 使用的实验性开放语言。**
+
+看完前三句，试着猜猜第四句。
+
+| Luma16 | 中文 |
+|---|---|
+| mi ama yu | 我爱你。 |
+| yu ama mi ka | 你爱我吗？ |
+| mi pa luki fali-mona | 我看见了火山。 |
+| yu pa luki fali-mona ka | ？ |
+
+<details>
+<summary>查看答案</summary>
+
+你看见火山了吗？**pa** 表示过去，句尾的 **ka** 表示疑问。**fali**（火）修饰 **mona**（山）。
+
+</details>
+
+## 用一句话掌握语序
+
+先写主语、动词、宾语。方括号中的成分可以省略，顺序固定。
+
+```text
+主语  [过去/将来]  [否定]  [进行]  动词   宾语       [疑问]
+yu    pa           no      tu      sula   luma-puka  ka
+你    当时         没有    正在    读     语言教材    吗
+```
+
+新词的中心在右边。学会 **lesa**（学习）、**tika**（教）、**huma**（人），就能看懂 **lesa-huma**（学习者）和 **tika-huma**（老师）。
+
+第一版收录 40 个单纯词、8 个复合词和 [16 条英汉对照例句](corpus/examples.tsv)。程序只接受词典收录的形式，用小写字母和单个空格，句末不加标点。
+
+## 本地运行
+
+在仓库根目录执行，需要 Python 3.9 或更高版本，无需安装依赖。依次演示查词、解析、编码、解码和测试。
+
+```sh
+python3 luma16.py lookup tika-huma
+python3 luma16.py parse "yu pa luki fali-mona ka"
+python3 luma16.py encode "mi ama yu"
+python3 luma16.py decode 028203080002d4
+python3 -m unittest discover -s tests -v
+```
+
+程序会把句子解析成 JSON 字段，保留原词，方便其他程序读取。它检查词汇和语序，暂时只支持单个带宾语的分句，无法判断语义是否合理或自动翻译自由文本。
+
+## 为什么先试 16 个字母
+
+每个字母能用 4 位表示。词界和补位仍有开销，要比较整句才知道能省多少空间。学习速度、听辨准确率和模型消耗的 token 数都需要单独测试。欢迎按[实验计划](CONTRIBUTING.md#experiments)提交结果。
+
+v0.1.0 为实验版本，词表和编码可能调整。仓库采用 [MIT 许可证](LICENSE)。

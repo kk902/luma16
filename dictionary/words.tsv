@@ -1,0 +1,49 @@
+form	kind	en	zh
+mi	pronoun	I / me	我
+yu	pronoun	you	你
+ta	pronoun	he / she / it	他、她、它
+pa	tense	past	过去
+fu	tense	future	将来
+tu	aspect	ongoing	正在
+no	negation	not	不
+ka	question	yes/no question	吗
+ama	verb	love	爱
+eta	verb	eat	吃
+inu	verb	drink	喝
+luki	verb	see	看见
+kama	verb	want	想要
+sena	verb	know	知道、认识
+pali	verb	make	制作
+lesa	verb	learn	学习
+tika	verb	teach	教
+sula	verb	read	阅读
+pana	verb	give	给出
+kutu	verb	write	写
+sami	verb	understand	理解
+aku	noun	water	水
+fali	noun	fire	火
+mona	noun	mountain	山
+huma	noun	person	人
+tomo	noun	building	建筑
+luma	noun	language	语言
+puka	noun	book	书
+pomi	noun	apple	苹果
+nami	noun	food	食物
+kafe	noun	coffee	咖啡
+mika	noun	cat	猫
+paku	noun	dog	狗
+sola	noun	sun	太阳
+luna	noun	moon	月亮
+tela	noun	land	土地
+hawa	noun	sky	天空
+meli	noun	medicine	药物
+oka	noun	eye	眼睛
+nuta	noun	word	单词
+fali-mona	noun	volcano	火山
+puka-tomo	noun	library	图书馆
+lesa-tomo	noun	school	学校
+lesa-huma	noun	learner	学习者
+tika-huma	noun	teacher	老师
+luma-puka	noun	language textbook	语言教材
+nuta-puka	noun	dictionary	词典
+luma-tika-huma	noun	language teacher	语言老师
