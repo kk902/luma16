@@ -6,7 +6,7 @@ const read = key => {try {return localStorage.getItem("luma."+key)} catch {retur
 const save = (key,v) => {try {localStorage.setItem("luma."+key,v)} catch {}};
 let lang = read("lang")==="en" ? "en" : "zh";
 const t = (zh,en) => lang==="zh" ? zh : en;
-const tabs = {learn:["课程","Learn"],words:["词典","Words"],translate:["翻译","Translate"],lab:["实验室","Lab"]};
+const tabs = {learn:["课程","Learn"],words:["词典","Words"],translate:["翻译","Translate"],lab:["实验室","Lab"],study:["测验","Test"]};
 const intro = (label,title,desc) => '<div class="intro"><div class="kicker">'+label+'</div><h1>'+title+'</h1><p>'+desc+'</p></div>';
 const studied = new Set((read("studied")||"").split(",").filter(f=>byForm.has(f)));
 let unit=0, line=0, q=0;
@@ -120,6 +120,7 @@ function lab(i){
 }
 
 function route(){
+ stopStudyAudio();
  const [page,id]=location.hash.slice(1).split("/");
  const tab=Object.hasOwn(tabs,page)?page:"learn";
  $("nav").innerHTML=Object.entries(tabs).map(([key,n])=>'<a href="#'+key+'" class="'+(key===tab?"active":"")+'">'+t(...n)+'</a>').join("");
@@ -127,6 +128,7 @@ function route(){
  document.documentElement.lang=t("zh-CN","en");
  if(tab==="words")wordList();
  else if(tab==="translate")translate();
+ else if(tab==="study")study();
  else if(tab==="lab")lab(Number(id));
  else learn();
  window.scrollTo(0,0);

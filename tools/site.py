@@ -17,7 +17,7 @@ def generate():
     for row in examples:
         row["hex"] = encode(row["luma"]).hex()
         row["tree"] = parse(row["luma"])
-    data = dict(words=list(WORDS.values()), categories=read_table("dictionary/categories.tsv"),
+    data = dict(listening=read_table("benchmarks/listening.tsv"), words=list(WORDS.values()), categories=read_table("dictionary/categories.tsv"),
                 examples=examples, rules=list(patterns()), units=units,
                 letters=LETTERS, sounds=SYLLABLES, relations=RELATIONS)
     return "window.LUMA = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"
