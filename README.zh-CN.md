@@ -1,6 +1,6 @@
 # Luma16
 
-[English](README.md) · [双语规范](spec/v0.1.md) · [词典](dictionary/words.tsv) · [参与贡献](CONTRIBUTING.md)
+[English](README.md) · [双语规范](spec/v0.5.md) · [词典](dictionary/words.tsv) · [参与贡献](CONTRIBUTING.md)
 
 **16 个字母，一门供人和 AI 使用的实验性开放语言。**
 
@@ -32,7 +32,17 @@ yu    pa           no      tu      sula   luma-puka  ka
 
 新词的中心在右边。学会 **lesa**（学习）、**tika**（教）、**huma**（人），就能看懂 **lesa-huma**（学习者）和 **tika-huma**（老师）。
 
-第一版收录 40 个单纯词、8 个复合词和 [16 条英汉对照例句](corpus/examples.tsv)。程序只接受词典收录的形式，用小写字母和单个空格，句末不加标点。
+v0.5 收录 1,024 个基础词根、32 个复合词和 [64 条英汉对照例句](corpus/examples.tsv)。普通词使用词典拼写，词间一个空格，句末不加标点。专名用 @，数值用 #。
+
+## 试着开口
+
+| 问 | 答 |
+|---|---|
+| **me yu nosa li ki** · 你叫什么名字？ | **me mi nosa li @Lin** · 我的名字是林。 |
+| **yu kama ki** · 你想要什么？ | **mi kama tuli lita aku** · 我想要两升水。 |
+| **mo wani feta lofi** · 火车什么时候到？ | **mo #18:30 feta fu lofi** · 十八点半到。 |
+
+[发音练习](spec/sounds.md) · [构词分析](spec/meaning.md) · [形式语法](spec/grammar.ebnf) · [路线图](ROADMAP.md)
 
 ## 本地运行
 
@@ -40,16 +50,20 @@ yu    pa           no      tu      sula   luma-puka  ka
 
 ```sh
 python3 luma16.py lookup tika-huma
+python3 luma16.py search 火山
+python3 luma16.py parse "se yu kama aku mi fu pana aku"
+python3 -m tools.meaning luma-tika-huma
+python3 -m tools.report
 python3 luma16.py parse "yu pa luki fali-mona ka"
 python3 luma16.py encode "mi ama yu"
 python3 luma16.py decode 028203080002d4
 python3 -m unittest discover -s tests -v
 ```
 
-程序会把句子解析成 JSON 字段，保留原词，方便其他程序读取。它检查词汇和语序，暂时只支持单个带宾语的分句，无法判断语义是否合理或自动翻译自由文本。
+程序会把句子解析成 JSON 字段，保留原词，方便其他程序读取。它检查词汇和语序，支持条件、因果、被动、祈使、引语和嵌套从句，无法判断语义是否合理或自动翻译自由文本。
 
 ## 为什么先试 16 个字母
 
 每个字母能用 4 位表示。词界和补位仍有开销，要比较整句才知道能省多少空间。学习速度、听辨准确率和模型消耗的 token 数都需要单独测试。欢迎按[实验计划](CONTRIBUTING.md#experiments)提交结果。
 
-v0.1.0 为实验版本，词表和编码可能调整。仓库采用 [MIT 许可证](LICENSE)。
+v0.5.0 为实验版本，词表和编码可能调整。仓库采用 [MIT 许可证](LICENSE)。

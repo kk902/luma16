@@ -15,7 +15,7 @@ class MeaningTest(unittest.TestCase):
     def test_dictionary_ids(self):
         domains = {r["id"] for r in read_table("dictionary/categories.tsv")}
         roots = [r for r in WORDS.values() if "-" not in r["form"]]
-        self.assertEqual(len(roots), 256)
+        self.assertEqual(len(roots), 1024)
         self.assertEqual([r["id"] for r in roots], [f"R{i:04}" for i in range(len(roots))])
         self.assertEqual(len(set(r["id"] for r in WORDS.values())), len(WORDS))
         for form, row in WORDS.items():

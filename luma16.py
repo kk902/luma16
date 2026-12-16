@@ -1,15 +1,15 @@
-"""Luma16 v0.1 reference grammar and binary codec, Python 3.9+."""
+"""Luma16 v0.5 reference grammar and binary codec, Python 3.9+."""
 import argparse
 import csv
 import json
 import re
 from pathlib import Path
 
+from grammar import Parser, flatten
+
 ROOT = Path(__file__).resolve().parent
 LETTERS = "aeiouptkmnslwyhf"
 WORD = re.compile(rf"[{LETTERS}]+(?:-[{LETTERS}]+)*")
-FIELDS = ("subject", "tense", "negation", "aspect", "verb", "object", "question")
-NOMINAL = {"noun", "pronoun"}
 
 
 def read_table(path):
@@ -31,38 +31,21 @@ WORDS = load_words()
 
 
 def parse(sentence):
-    """Validate a canonical clause. Each value is a surface form or None."""
-    tokens = sentence.split(" ")
-    for word in tokens:
-        if word not in WORDS:
-            raise ValueError(f"unknown word: {word!r}")
-    result = dict.fromkeys(FIELDS)
-    index = 0
-    for slot in FIELDS:
-        kinds = NOMINAL if slot in ("subject", "object") else {slot}
-        if index < len(tokens) and WORDS[tokens[index]]["kind"] in kinds:
-            result[slot] = tokens[index]
-            index += 1
-        elif slot in ("subject", "verb", "object"):
-            raise ValueError(f"expected {slot} at word {index + 1}")
-    if index != len(tokens):
-        raise ValueError(f"unexpected word: {tokens[index]!r}")
-    return result
+    return Parser(sentence, WORDS).parse()
 
 
 def render(tree):
-    """Serialize a validated parse without silently dropping fields."""
-    if set(tree) != set(FIELDS):
-        raise ValueError("invalid fields")
-    sentence = " ".join(tree[key] for key in FIELDS if tree[key] is not None)
+    sentence = " ".join(flatten(tree))
     if parse(sentence) != tree:
-        raise ValueError("invalid slot values")
+        raise ValueError("noncanonical syntax tree")
     return sentence
 
 
 def encode(sentence):
     """Each root has a continuation bit, a 7-bit length and packed letters."""
     parse(sentence)
+    if "@" in sentence or "#" in sentence:
+        return b"\x00\x05" + sentence.encode("utf-8")
     data = bytearray()
     for token in sentence.split(" "):
         parts = token.split("-")
@@ -79,6 +62,11 @@ def encode(sentence):
 
 
 def decode(data):
+    if data.startswith(b"\x00\x05"):
+        sentence = data[2:].decode("utf-8")
+        if encode(sentence) != data:
+            raise ValueError("noncanonical literal frame")
+        return sentence
     pieces = []
     pos = 0
     while pos < len(data):
@@ -106,7 +94,7 @@ def decode(data):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("action", choices=["parse", "encode", "decode", "lookup"])
+    cli.add_argument("action", choices=["parse", "encode", "decode", "lookup", "search"])
     cli.add_argument("text", help="quoted clause, hexadecimal bytes or dictionary form")
     args = cli.parse_args()
     try:
@@ -115,7 +103,11 @@ def main():
         elif args.action == "encode":
             print(encode(args.text).hex())
         else:
-            if args.action == "lookup":
+            if args.action == "search":
+                q = args.text.casefold()
+                result = [row for row in WORDS.values() if any(
+                    q in row[key].casefold() for key in ("form", "en", "zh", "id"))]
+            elif args.action == "lookup":
                 if args.text not in WORDS:
                     raise ValueError("unknown dictionary form")
                 result = WORDS[args.text]

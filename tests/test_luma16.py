@@ -29,9 +29,16 @@ class LanguageTest(unittest.TestCase):
                 "verb": "mi {} yu", "question": "mi ama yu {}",
                 "tense": "mi {} ama yu", "aspect": "mi {} ama yu",
                 "negation": "mi {} ama yu",
+                "intransitive": "mi {}", "adj": "mi li {}", "copula": "mi {} huma",
+                "context": "{} tomo mi ama yu", "link": "{} mi ama yu yu ama mi",
+                "owner": "mi luki {} yu tomo", "plural": "mi luki {} tomo",
+                "embedded": "mi sena {} mi ama yu", "quote": "mi hepu {} mi ama yu",
+                "relative": "mi luki {} la ama mi huma", "command": "{} ama mi",
+                "voice": "mi {} ama yu", "digit": "mi luki {} tomo",
+                "measure": "mi luki tuli {} aku", "greeting": "{}",
             }
-            if row["kind"] in templates:
-                self.check_round_trip(templates[row["kind"]].format(word))
+            text = "mi luki he la ama mi huma" if word == "la" else templates[row["kind"]].format(word)
+            self.check_round_trip(text)
         self.assertEqual(used, set(lang.LETTERS))
 
     def test_corpus(self):

@@ -1,0 +1,19 @@
+(* v0.5. Separators are exactly one ASCII space. Lexical classes come from words.tsv.
+   Greedy choices: attach ka to the innermost eligible clause; after li an
+   adjective is a predicate. After a context marker a literal is one nominal. *)
+sentence    = clause ;
+clause      = link, clause, clause | context, nominal, clause
+            | greeting | "pe", predicate | nominal, [tense], predicate, ["ka"] ;
+link        = "se" | "fa" | "ne" | "po" | "lo" ;
+context     = "ko" | "te" | "mo" ;
+tense       = "pa" | "fu" ;
+predicate   = ["no"], ["tu" | "fi"], ( ["wa"], verb, nominal
+            | intransitive | "li", (adj, ["ipi", nominal] | nominal) ) ;
+nominal     = pronoun | name | number
+            | "me", nominal, nominal
+            | "he", clause, nominal
+            | ("ke" | "wi"), clause
+            | ["mu" | digit, {digit}, [measure]], {adj}, noun ;
+(* la occurs exactly once in the nearest enclosing he condition.
+   A nominal immediately after li may not start with a bare adj.
+   For exact literal shapes and bounds see v0.5.md. *)
