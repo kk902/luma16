@@ -1,49 +1,265 @@
-form	kind	en	zh
-mi	pronoun	I / me	我
-yu	pronoun	you	你
-ta	pronoun	he / she / it	他、她、它
-pa	tense	past	过去
-fu	tense	future	将来
-tu	aspect	ongoing	正在
-no	negation	not	不
-ka	question	yes/no question	吗
-ama	verb	love	爱
-eta	verb	eat	吃
-inu	verb	drink	喝
-luki	verb	see	看见
-kama	verb	want	想要
-sena	verb	know	知道、认识
-pali	verb	make	制作
-lesa	verb	learn	学习
-tika	verb	teach	教
-sula	verb	read	阅读
-pana	verb	give	给出
-kutu	verb	write	写
-sami	verb	understand	理解
-aku	noun	water	水
-fali	noun	fire	火
-mona	noun	mountain	山
-huma	noun	person	人
-tomo	noun	building	建筑
-luma	noun	language	语言
-puka	noun	book	书
-pomi	noun	apple	苹果
-nami	noun	food	食物
-kafe	noun	coffee	咖啡
-mika	noun	cat	猫
-paku	noun	dog	狗
-sola	noun	sun	太阳
-luna	noun	moon	月亮
-tela	noun	land	土地
-hawa	noun	sky	天空
-meli	noun	medicine	药物
-oka	noun	eye	眼睛
-nuta	noun	word	单词
-fali-mona	noun	volcano	火山
-puka-tomo	noun	library	图书馆
-lesa-tomo	noun	school	学校
-lesa-huma	noun	learner	学习者
-tika-huma	noun	teacher	老师
-luma-puka	noun	language textbook	语言教材
-nuta-puka	noun	dictionary	词典
-luma-tika-huma	noun	language teacher	语言老师
+form	kind	en	zh	id	category	ipa
+mi	pronoun	I / me	我	R0000	00	ˈmi
+yu	pronoun	you	你	R0001	00	ˈju
+ta	pronoun	he / she / it	他、她、它	R0002	00	ˈta
+pa	tense	past	过去	R0003	01	ˈpa
+fu	tense	future	将来	R0004	01	ˈfu
+tu	aspect	ongoing	正在	R0005	01	ˈtu
+no	negation	not	不	R0006	04	ˈno
+ka	question	yes/no question	吗	R0007	00	ˈka
+ama	verb	love	爱	R0008	13	ˈa.ma
+eta	verb	eat	吃	R0009	21	ˈe.ta
+inu	verb	drink	喝	R0010	21	ˈi.nu
+luki	verb	see	看见	R0011	12	ˈlu.ki
+kama	verb	want	想要	R0012	14	ˈka.ma
+sena	verb	know	知道、认识	R0013	14	ˈse.na
+pali	verb	make	制作	R0014	30	ˈpa.li
+lesa	verb	learn	学习	R0015	24	ˈle.sa
+tika	verb	teach	教	R0016	24	ˈti.ka
+sula	verb	read	阅读	R0017	23	ˈsu.la
+pana	verb	give	给出	R0018	30	ˈpa.na
+kutu	verb	write	写	R0019	23	ˈku.tu
+sami	verb	understand	理解	R0020	14	ˈsa.mi
+aku	noun	water	水	R0021	05	ˈa.ku
+fali	noun	fire	火	R0022	07	ˈfa.li
+mona	noun	mountain	山	R0023	05	ˈmo.na
+huma	noun	person	人	R0024	15	ˈhu.ma
+tomo	noun	building	建筑	R0025	20	ˈto.mo
+luma	noun	language	语言	R0026	23	ˈlu.ma
+puka	noun	book	书	R0027	24	ˈpu.ka
+pomi	noun	apple	苹果	R0028	21	ˈpo.mi
+nami	noun	food	食物	R0029	21	ˈna.mi
+kafe	noun	coffee	咖啡	R0030	21	ˈka.fe
+mika	noun	cat	猫	R0031	09	ˈmi.ka
+paku	noun	dog	狗	R0032	09	ˈpa.ku
+sola	noun	sun	太阳	R0033	05	ˈso.la
+luna	noun	moon	月亮	R0034	05	ˈlu.na
+tela	noun	land	土地	R0035	05	ˈte.la
+hawa	noun	sky	天空	R0036	05	ˈha.wa
+meli	noun	medicine	药物	R0037	27	ˈme.li
+oka	noun	eye	眼睛	R0038	11	ˈo.ka
+nuta	noun	word	单词	R0039	23	ˈnu.ta
+pi	pronoun	we	我们	R0040	00	ˈpi
+si	pronoun	they	他们	R0041	00	ˈsi
+ni	pronoun	who	谁	R0042	00	ˈni
+ki	pronoun	what	什么	R0043	00	ˈki
+we	pronoun	this	这个	R0044	00	ˈwe
+so	pronoun	that	那个	R0045	00	ˈso
+pe	command	imperative	祈使	R0046	00	ˈpe
+wa	voice	passive	被动	R0047	00	ˈwa
+fi	aspect	completed	完成	R0048	00	ˈfi
+me	owner	of	所属	R0049	00	ˈme
+mu	plural	plural	复数	R0050	00	ˈmu
+ke	embedded	content	从句	R0051	00	ˈke
+he	relative	relative	定语从句	R0052	00	ˈhe
+la	pronoun	relative gap	关系代词	R0053	00	ˈla
+se	link	if then	如果则	R0054	04	ˈse
+fa	link	because so	因为所以	R0055	04	ˈfa
+ne	link	and	并且	R0056	04	ˈne
+po	link	but	但是	R0057	04	ˈpo
+lo	link	or	或者	R0058	04	ˈlo
+wi	quote	quotation	引语	R0059	00	ˈwi
+li	copula	be	是	R0060	00	ˈli
+halo	greeting	hello	你好	R0061	00	ˈha.lo
+sili	greeting	thanks	谢谢	R0062	00	ˈsi.li
+falo	greeting	goodbye	再见	R0063	00	ˈfa.lo
+hai	greeting	yes	是的	R0064	00	ˈha.i
+nahi	greeting	no reply	否定回答	R0065	00	ˈna.hi
+su	digit	zero	零	R0066	03	ˈsu
+uni	digit	one	一	R0067	03	ˈu.ni
+tuli	digit	two	二	R0068	03	ˈtu.li
+tili	digit	three	三	R0069	03	ˈti.li
+fola	digit	four	四	R0070	03	ˈfo.la
+lima	digit	five	五	R0071	03	ˈli.ma
+sisu	digit	six	六	R0072	03	ˈsi.su
+seti	digit	seven	七	R0073	03	ˈse.ti
+oto	digit	eight	八	R0074	03	ˈo.to
+nufi	digit	nine	九	R0075	03	ˈnu.fi
+kilo	measure	kilogram	千克	R0076	03	ˈki.lo
+mita	measure	metre	米	R0077	03	ˈmi.ta
+lita	measure	litre	升	R0078	03	ˈli.ta
+weni	pronoun	where	哪里	R0079	00	ˈwe.ni
+wani	pronoun	when	何时	R0080	00	ˈwa.ni
+ipi	verb	exceeds	超过	R0081	04	ˈi.pi
+emi	verb	equals	等于	R0082	04	ˈe.mi
+yoya	noun	time	时间	R0083	01	ˈjo.ja
+fino	noun	day	日	R0084	01	ˈfi.no
+muso	noun	night	夜	R0085	01	ˈmu.so
+tati	noun	morning	早晨	R0086	01	ˈta.ti
+komu	noun	evening	傍晚	R0087	01	ˈko.mu
+hepa	noun	today	今天	R0088	01	ˈhe.pa
+lafu	noun	yesterday	昨天	R0089	01	ˈla.fu
+yaye	noun	tomorrow	明天	R0090	01	ˈja.je
+hipi	noun	week	周	R0091	01	ˈhi.pi
+fowe	noun	month	月份	R0092	01	ˈfo.we
+soku	noun	year	年	R0093	01	ˈso.ku
+fefa	noun	hour	小时	R0094	01	ˈfe.fa
+mise	noun	minute	分钟	R0095	01	ˈmi.se
+piha	noun	second	秒	R0096	01	ˈpi.ha
+teno	noun	place	地点	R0097	02	ˈte.no
+nako	noun	left	左边	R0098	02	ˈna.ko
+yufe	noun	right	右边	R0099	02	ˈju.fe
+kufa	noun	front	前方	R0100	02	ˈku.fa
+niya	noun	back side	后方	R0101	02	ˈni.ja
+tose	noun	rain	雨	R0102	05	ˈto.se
+weye	noun	wind	风	R0103	05	ˈwe.je
+kuke	noun	sea	海	R0104	05	ˈku.ke
+tolu	noun	river	河	R0105	05	ˈto.lu
+yoke	noun	snow	雪	R0106	05	ˈjo.ke
+huyo	noun	weather	天气	R0107	05	ˈhu.jo
+fene	noun	paper	纸	R0108	06	ˈfe.ne
+kasi	noun	air	空气	R0109	06	ˈka.si
+iti	noun	light	光	R0110	07	ˈi.ti
+yapu	noun	electricity	电	R0111	07	ˈja.pu
+peya	noun	heat	热量	R0112	07	ˈpe.ja
+nemi	noun	life	生命	R0113	08	ˈne.mi
+funo	noun	animal	动物	R0114	09	ˈfu.no
+awo	noun	fish	鱼	R0115	09	ˈa.wo
+yesi	noun	bird	鸟	R0116	09	ˈje.si
+timo	noun	tree	树	R0117	10	ˈti.mo
+yoti	noun	flower	花	R0118	10	ˈjo.ti
+fomi	noun	grass	草	R0119	10	ˈfo.mi
+sumu	noun	hand	手	R0120	11	ˈsu.mu
+ohi	noun	head	头	R0121	11	ˈo.hi
+pofo	noun	mouth	嘴	R0122	11	ˈpo.fo
+nume	noun	foot	脚	R0123	11	ˈnu.me
+sina	verb	hear	听见	R0124	12	ˈsi.na
+tinu	verb	smell	闻到	R0125	12	ˈti.nu
+tase	verb	taste	品尝	R0126	12	ˈta.se
+sapa	verb	fear	害怕	R0127	13	ˈsa.pa
+yuya	verb	like	喜欢	R0128	13	ˈju.ja
+yema	verb	hate	讨厌	R0129	13	ˈje.ma
+tufe	verb	think	思考	R0130	14	ˈtu.fe
+hiyu	verb	remember	记得	R0131	14	ˈhi.ju
+kale	verb	forget	忘记	R0132	14	ˈka.le
+kiso	verb	need	需要	R0133	14	ˈki.so
+wama	verb	believe	相信	R0134	14	ˈwa.ma
+suni	noun	friend	朋友	R0135	15	ˈsu.ni
+toyo	noun	family	家庭	R0136	15	ˈto.jo
+nowi	noun	child	孩子	R0137	15	ˈno.wi
+humi	noun	mother	母亲	R0138	15	ˈhu.mi
+lame	noun	father	父亲	R0139	15	ˈla.me
+sepo	noun	woman	女人	R0140	15	ˈse.po
+safi	noun	man	男人	R0141	15	ˈsa.fi
+nosa	noun	name	名字	R0142	15	ˈno.sa
+fafo	noun	baby	婴儿	R0143	15	ˈfa.fo
+kuyo	noun	country	国家	R0144	16	ˈku.jo
+yofo	noun	city	城市	R0145	16	ˈjo.fo
+pele	noun	village	村庄	R0146	16	ˈpe.le
+kihu	noun	law	法律	R0147	16	ˈki.hu
+muko	noun	money	钱	R0148	17	ˈmu.ko
+pohe	noun	price	价格	R0149	17	ˈpo.he
+selu	noun	job	工作	R0150	17	ˈse.lu
+fowo	noun	shop	商店	R0151	17	ˈfo.wo
+leha	verb	buy	购买	R0152	17	ˈle.ha
+sete	verb	sell	出售	R0153	17	ˈse.te
+upi	verb	pay	支付	R0154	17	ˈu.pi
+nisu	noun	tool	工具	R0155	18	ˈni.su
+fofi	noun	key	钥匙	R0156	18	ˈfo.fi
+yeke	noun	phone	电话	R0157	18	ˈje.ke
+misi	noun	road	道路	R0158	19	ˈmi.si
+fuye	noun	car	汽车	R0159	19	ˈfu.je
+feta	noun	train	火车	R0160	19	ˈfe.ta
+neya	noun	bus	公交车	R0161	19	ˈne.ja
+fufa	noun	station	车站	R0162	19	ˈfu.fa
+yopu	noun	boat	船	R0163	19	ˈjo.pu
+nuli	verb	visit	访问	R0164	19	ˈnu.li
+pafa	verb	reach	到达	R0165	19	ˈpa.fa
+tiku	verb	leave	离开	R0166	19	ˈti.ku
+fona	noun	house	住宅	R0167	20	ˈfo.na
+sanu	noun	room	房间	R0168	20	ˈsa.nu
+yupu	noun	door	门	R0169	20	ˈju.pu
+liho	noun	window	窗户	R0170	20	ˈli.ho
+hufu	noun	bed	床	R0171	20	ˈhu.fu
+woti	noun	table	桌子	R0172	20	ˈwo.ti
+losa	noun	chair	椅子	R0173	20	ˈlo.sa
+puha	noun	toilet	厕所	R0174	20	ˈpu.ha
+hupa	noun	rice	米饭	R0175	21	ˈhu.pa
+hafi	noun	bread	面包	R0176	21	ˈha.fi
+mota	noun	milk	牛奶	R0177	21	ˈmo.ta
+luwe	noun	tea	茶	R0178	21	ˈlu.we
+puko	noun	salt	盐	R0179	21	ˈpu.ko
+yolo	noun	meat	肉	R0180	21	ˈjo.lo
+miye	noun	egg	鸡蛋	R0181	21	ˈmi.je
+heho	noun	clothes	衣服	R0182	22	ˈhe.ho
+hiwa	noun	shoe	鞋	R0183	22	ˈhi.wa
+hefe	noun	bag	包	R0184	22	ˈhe.fe
+hepu	verb	say	说	R0185	23	ˈhe.pu
+teku	verb	ask	询问	R0186	23	ˈte.ku
+yati	verb	answer	回答	R0187	23	ˈja.ti
+mule	verb	call	称呼	R0188	23	ˈmu.le
+isi	noun	question	问题	R0189	23	ˈi.si
+kefe	noun	story	故事	R0190	23	ˈke.fe
+teta	noun	class	课程	R0191	24	ˈte.ta
+piso	noun	test	考试	R0192	24	ˈpi.so
+ape	noun	computer	电脑	R0193	26	ˈa.pe
+hale	noun	message	消息	R0194	26	ˈha.le
+siyu	noun	doctor	医生	R0195	27	ˈsi.ju
+lefi	noun	hospital	医院	R0196	27	ˈle.fi
+huke	noun	pain	疼痛	R0197	27	ˈhu.ke
+nifa	verb	help	帮助	R0198	27	ˈni.fa
+mimu	noun	music	音乐	R0199	28	ˈmi.mu
+fuka	noun	picture	图画	R0200	28	ˈfu.ka
+pofa	adj	good	好	R0201	29	ˈpo.fa
+kowa	adj	bad	坏	R0202	29	ˈko.wa
+sune	adj	big	大	R0203	29	ˈsu.ne
+kema	adj	small	小	R0204	29	ˈke.ma
+nuse	adj	long	长	R0205	29	ˈnu.se
+nesi	adj	short	短	R0206	29	ˈne.si
+meti	adj	hot	热	R0207	29	ˈme.ti
+muki	adj	cold	冷	R0208	29	ˈmu.ki
+nuha	adj	new	新	R0209	29	ˈnu.ha
+leno	adj	old	旧	R0210	29	ˈle.no
+kifo	adj	fast	快	R0211	29	ˈki.fo
+lomi	adj	slow	慢	R0212	29	ˈlo.mi
+mema	adj	happy	快乐	R0213	29	ˈme.ma
+hiyo	adj	sad	悲伤	R0214	29	ˈhi.jo
+lisu	adj	beautiful	美丽	R0215	29	ˈli.su
+poko	adj	easy	容易	R0216	29	ˈpo.ko
+lano	adj	hard	困难	R0217	29	ˈla.no
+pili	adj	correct	正确	R0218	29	ˈpi.li
+luya	adj	wrong	错误	R0219	29	ˈlu.ja
+tama	verb	open	打开	R0220	30	ˈta.ma
+mehi	verb	close	关闭	R0221	30	ˈme.hi
+pete	verb	take	拿	R0222	30	ˈpe.te
+tipe	verb	put	放	R0223	30	ˈti.pe
+tona	verb	find	找到	R0224	30	ˈto.na
+fapo	verb	lose	丢失	R0225	30	ˈfa.po
+lifu	verb	bring	带来	R0226	30	ˈli.fu
+hofi	verb	use	使用	R0227	30	ˈho.fi
+ili	verb	wash	洗	R0228	30	ˈi.li
+puwa	verb	cut	切割	R0229	30	ˈpu.wa
+foku	verb	hold	握住	R0230	30	ˈfo.ku
+wafa	verb	send	发送	R0231	30	ˈwa.fa
+yule	verb	receive	收到	R0232	30	ˈju.le
+hasu	verb	meet	遇见	R0233	30	ˈha.su
+mala	verb	follow	跟随	R0234	30	ˈma.la
+mewa	verb	choose	选择	R0235	30	ˈme.wa
+leki	verb	change	改变	R0236	30	ˈle.ki
+kiti	verb	start	开始	R0237	30	ˈki.ti
+paya	verb	finish	结束	R0238	30	ˈpa.ja
+wote	intransitive	go	去	R0239	30	ˈwo.te
+yahu	intransitive	come	来	R0240	30	ˈja.hu
+niwe	intransitive	walk	走	R0241	30	ˈni.we
+senu	intransitive	run	跑	R0242	30	ˈse.nu
+tupi	intransitive	sleep	睡觉	R0243	30	ˈtu.pi
+tahe	intransitive	wait	等待	R0244	30	ˈta.he
+haki	intransitive	sit	坐	R0245	30	ˈha.ki
+mofa	intransitive	stand	站	R0246	30	ˈmo.fa
+ahi	intransitive	work	劳动	R0247	30	ˈa.hi
+nafe	intransitive	live	生活	R0248	30	ˈna.fe
+wetu	intransitive	die	死	R0249	30	ˈwe.tu
+puyo	intransitive	laugh	笑	R0250	30	ˈpu.jo
+yufu	intransitive	cry	哭	R0251	30	ˈju.fu
+meho	noun	thing	事物	R0252	31	ˈme.ho
+yano	noun	idea	想法	R0253	31	ˈja.no
+lufe	noun	reason	原因	R0254	31	ˈlu.fe
+koku	noun	result	结果	R0255	31	ˈko.ku
+fali-mona	noun	volcano	火山	C0000	05	ˈfa.li ˈmo.na
+puka-tomo	noun	library	图书馆	C0001	24	ˈpu.ka ˈto.mo
+lesa-tomo	noun	school	学校	C0002	24	ˈle.sa ˈto.mo
+lesa-huma	noun	learner	学习者	C0003	24	ˈle.sa ˈhu.ma
+tika-huma	noun	teacher	老师	C0004	24	ˈti.ka ˈhu.ma
+luma-puka	noun	language textbook	语言教材	C0005	24	ˈlu.ma ˈpu.ka
+nuta-puka	noun	dictionary	词典	C0006	23	ˈnu.ta ˈpu.ka
+luma-tika-huma	noun	language teacher	语言老师	C0007	24	ˈlu.ma ˈti.ka ˈhu.ma
