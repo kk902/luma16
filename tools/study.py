@@ -43,7 +43,7 @@ def validate(packet):
     if len(seen) != len(trials):
         raise ValueError("repeated item")
     audio = packet.get("audio", "legacy") if task == "listen" else None
-    if audio not in (None, "legacy", "kokoro-sara-1", "phones-2") or (task == "listen" and audio is None):
+    if audio not in (None, "legacy", "kokoro-sara-1", "phones-2", "female-3") or (task == "listen" and audio is None):
         raise ValueError("unknown recording set")
     return task, arm, lang, audio
 

@@ -1,0 +1,17 @@
+language variant
+name Luma
+gender female
+pitch 192 246
+flutter 1
+roughness 0
+voicing 110
+consonants 105 110
+formant 0 103 93 132
+formant 1 101 98 100
+formant 2 103 98 100
+formant 3 109 82 145
+formant 4 112 76 160
+formant 5 112 68 160
+formant 6 112 62 160
+breath 0 2 3 3 3 2 0 3
+breathw 150 150 200 200 400 400 600 600

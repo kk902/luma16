@@ -36,7 +36,7 @@ const speech = (() => {
       owner=control || document.getElementById("sound-"+syllable);
       if(owner)owner.classList.add("playing");
       status.textContent=syllable+"  /"+syllable.replace("y","j")+"/";
-      player.src="sounds/"+syllable+".wav?v=phones2";
+      player.src="sounds/"+syllable+".wav?v=female3";
       player.defaultPlaybackRate=speed;
       player.playbackRate=speed;
       player.preservesPitch=true;
@@ -44,7 +44,7 @@ const speech = (() => {
       player.onended=()=>{
         if(id!==ticket)return;
         if(index===sequence.length&&!repeat){stop();return}
-        timer=setTimeout(next,series?(index%5===0?750:350):repeat?460:60);
+        timer=setTimeout(next,series?(index%5===0?750:350):repeat?460:15);
       };
       try{await player.play()}catch{failed()}
     };

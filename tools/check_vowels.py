@@ -3,7 +3,7 @@ import wave
 
 import numpy as np
 from scipy.linalg import solve_toeplitz
-from scipy.signal import lfilter, resample_poly
+from scipy.signal import correlate, find_peaks, lfilter, resample_poly
 
 from luma16 import ROOT
 from tools.sounds import SYLLABLES
@@ -44,10 +44,29 @@ def inspect(path):
     return [formants(audio[i:i+450]) for i in np.linspace(start, len(audio)-450, 9).astype(int)]
 
 
+def voiced_pitch(path):
+    """Check for a silent fallback to the low default voice on long vowels."""
+    with wave.open(str(path)) as src:
+        rate = src.getframerate()
+        samples = np.frombuffer(src.readframes(src.getnframes()), "<i2").astype(float)
+    end = np.flatnonzero(np.abs(samples) > 400)[-1]
+    pitches = []
+    for start in range(end - 7200, end - 1700, 500):
+        frame = samples[start:start+1400]
+        corr = correlate(frame, frame)[len(frame)-1:]
+        peaks = find_peaks(corr[75:320])[0] + 75
+        if len(peaks):
+            pitches.append(rate / peaks[np.argmax(corr[peaks])])
+    return float(np.median(pitches)) if pitches else 0.0
+
+
 def main():
     failed = []
     for form in SYLLABLES:
-        estimates = inspect(ROOT / "docs/sounds" / (form + ".wav"))
+        path = ROOT / "docs/sounds" / (form + ".wav")
+        estimates = inspect(path)
+        if len(form) == 1 and estimates and not 175 <= voiced_pitch(path) <= 240:
+            raise SystemExit(f"Unexpected pitch for {form}: check the installed voice")
         bands = BANDS[form[-1]]
         valid = sum(len(pair) == 2 and all(lo <= f <= hi for f, (lo, hi) in zip(pair, bands))
                     for pair in estimates)

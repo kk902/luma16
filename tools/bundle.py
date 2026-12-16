@@ -29,7 +29,7 @@ def bundle(dest):
     for clip in sorted((site / "drill").glob("*.wav")):
         static["drill/" + clip.name] = clip.read_bytes()
     data = {name: (ROOT / name).read_bytes() for name in (
-        "spec/v1.0.md", "spec/grammar.ebnf", "spec/v1-vectors.json", "spec/bridge.md",
+        "audio/luma-female", "spec/v1.0.md", "spec/grammar.ebnf", "spec/v1-vectors.json", "spec/bridge.md",
         "spec/v0.5.md", "spec/v0.1.md", "spec/sounds.md", "spec/meaning.md",
         "dictionary/categories.tsv", "dictionary/words.tsv", "dictionary/opposites.tsv",
         "dictionary/relations.tsv", "corpus/examples.tsv")}

@@ -18,4 +18,4 @@ No human data are bundled. Before reporting comparative learning or fluency, rec
 
 目前没有真人实测结论。跨语言表达速度、口音适应、延迟记忆、未见词自由猜义和 AI 模型成本仍需独立研究。
 
-Listening exports identify the recording set. The scorer keeps older eSpeak results (legacy) separate from Kokoro (kokoro-sara-1) and the sustained phoneme set (phones-2). 录音更换前后的听辨成绩分开统计。
+Listening exports identify the recording set. The scorer keeps older eSpeak results (legacy) separate from Kokoro (kokoro-sara-1) the sustained phoneme set (phones-2) and the new female voice (female-3). 录音更换前后的听辨成绩分开统计。

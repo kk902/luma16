@@ -1,6 +1,9 @@
 """Build all recordings using explicit eSpeak NG phones, never text inference."""
 import ctypes as c
+import shutil
 import wave
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import espeakng_loader as loader
 import numpy as np
@@ -30,12 +33,14 @@ def normalized(raw, rate):
     if len(active) < RATE // 25:
         raise ValueError("silent output")
     samples = samples[max(0, active[0]-1200):active[-1]+1200].copy()
-    ramp = np.linspace(0, 1, 72)
-    samples[:72] *= ramp
-    samples[-72:] *= ramp[::-1]
+    # Short onset protects stop consonants. Taper the voiced tail without a click.
+    samples[:120] *= np.linspace(0, 1, 120)
+    end = active[-1] - max(0, active[0]-1200) + 1
+    samples[end-1200:end] *= np.cos(np.linspace(0, np.pi/2, 1200))**2
+    samples[end:] = 0
     rms = np.sqrt(np.mean(samples[samples**2 > 0.000004]**2))
     samples *= min(0.12 / rms, 0.86 / np.max(np.abs(samples)))
-    return np.concatenate((silence(120), samples, silence(180)))
+    return np.concatenate((silence(110), samples, silence(120)))
 
 
 def write(path, samples):
@@ -46,9 +51,18 @@ def write(path, samples):
 
 
 def main():
+    # Register the local voice in a temporary copy, never edit the installed package.
+    with TemporaryDirectory() as tmp:
+        data = Path(tmp) / "espeak-ng-data"
+        shutil.copytree(loader.get_data_path(), data)
+        shutil.copyfile(ROOT / "audio/luma-female", data / "voices/!v/luma")
+        generate(data)
+
+
+def generate(data):
     lib = loader.load_library()
-    rate = lib.espeak_Initialize(2, 0, loader.get_data_path().encode(), 0)
-    if rate <= 0 or lib.espeak_SetVoiceByName(b"es"):
+    rate = lib.espeak_Initialize(2, 0, str(data).encode(), 0)
+    if rate <= 0 or lib.espeak_SetVoiceByName(b"es+luma"):
         raise RuntimeError("eSpeak initialization failed")
     frames = []
 
