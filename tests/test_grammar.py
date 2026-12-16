@@ -37,5 +37,5 @@ class GrammarTest(unittest.TestCase):
     def test_metadata(self):
         self.assertEqual(analyze("pofa")["opposite"], "kowa")
         self.assertIn("mi ama yu", analyze("ama")["examples"])
-        self.assertEqual(report()["roots"], 1024)
+        self.assertEqual(report()["roots"], 2048)
         self.assertEqual(report()["compounds"], 32)

@@ -2,7 +2,7 @@
 
 Start with a small change. A useful first contribution is a sentence that tests a confusing distinction.
 
-1. Check [the spec](spec/v0.5.md). Discuss changes to particles, the alphabet or the byte format in an issue with a concrete example and migration plan.
+1. Check [the spec](spec/v0.8.md). Discuss changes to particles, the alphabet or the byte format in an issue with a concrete example and migration plan.
 2. Add a unique form and two glosses to [words.tsv](dictionary/words.tsv). Keep literal tabs. Register the roots before adding a compound.
 3. Add a natural example in [examples.tsv](corpus/examples.tsv). Include English and Chinese translations. Explain possible alternate readings in the pull request.
 4. Run `python3 -m unittest discover -s tests -v`. For grammar changes include both accepted and rejected examples. Update both READMEs when changing the quick start.
@@ -27,3 +27,9 @@ The next milestone is a reproducible comparison of 16 and 20 letters before expa
 Append a unique R or C identifier. Record the domain as a two-character string, keeping leading zeros. Use the IPA returned by `tools.sounds.ipa`. For each compound add a matching row in `dictionary/relations.tsv`. Keep one row per antonym pair. When extending an inventory, update the expected counts in tests and both READMEs. Run `python3 -m tools.report` to check how many roots actually occur in examples.
 
 保留已发布编号，分类前导零不能省略。新复合词同时登记构词关系，反义词对只填一次。改动词典规模时同步改测试和双语说明。不要把程序生成的造句测试计入人工例句。
+
+## Versioned changes
+
+[Full project outline](plans/PROJECT.zh-CN.md) · [LEP template](plans/LEP.md) · [Site build](lessons/README.md)
+
+Keep published IDs stable. When editing corpus or dictionary data, regenerate the site with `python3 -m tools.site` before testing. Use the proposal template for changes to published forms, grammar, encoding or semantic packets.

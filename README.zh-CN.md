@@ -1,6 +1,10 @@
 # Luma16
 
-[English](README.md) · [双语规范](spec/v0.5.md) · [词典](dictionary/words.tsv) · [参与贡献](CONTRIBUTING.md)
+[在线学习站](https://kk902.github.io/luma16/) · [全部项目大纲](plans/PROJECT.zh-CN.md) · [版本路线图](ROADMAP.md) · [实测结果](benchmarks/README.md)
+
+**v0.8** 提供 8 节双语课程、词典、跟读和练习。[翻译工具](spec/bridge.md)支持对照语料和受控句型。其他合规句子可用 Python 查看逐词释义。网站也可以[离线使用](lessons/README.md)。
+
+[English](README.md) · [双语规范](spec/v0.8.md) · [词典](dictionary/words.tsv) · [参与贡献](CONTRIBUTING.md)
 
 **16 个字母，一门供人和 AI 使用的实验性开放语言。**
 
@@ -32,7 +36,7 @@ yu    pa           no      tu      sula   luma-puka  ka
 
 新词的中心在右边。学会 **lesa**（学习）、**tika**（教）、**huma**（人），就能看懂 **lesa-huma**（学习者）和 **tika-huma**（老师）。
 
-v0.5 收录 1,024 个基础词根、32 个复合词和 [64 条英汉对照例句](corpus/examples.tsv)。普通词使用词典拼写，词间一个空格，句末不加标点。专名用 @，数值用 #。
+v0.8 收录 2,048 个基础词根、32 个复合词和 [128 条英汉对照例句](corpus/examples.tsv)。普通词使用词典拼写，词间一个空格，句末不加标点。专名用 @，数值用 #。
 
 ## 试着开口
 
@@ -49,6 +53,9 @@ v0.5 收录 1,024 个基础词根、32 个复合词和 [64 条英汉对照例句
 在仓库根目录执行，需要 Python 3.9 或更高版本，无需安装依赖。依次演示查词、解析、编码、解码和测试。
 
 ```sh
+python3 -m tools.bridge translate "我们将喝茶吗？" --lang zh
+python3 -m tools.bridge translate "Will we drink tea?" --lang en
+python3 -m tools.bridge meaning "mi sena ke yu ama mi"
 python3 luma16.py lookup tika-huma
 python3 luma16.py search 火山
 python3 luma16.py parse "se yu kama aku mi fu pana aku"
@@ -66,4 +73,4 @@ python3 -m unittest discover -s tests -v
 
 每个字母能用 4 位表示。词界和补位仍有开销，要比较整句才知道能省多少空间。学习速度、听辨准确率和模型消耗的 token 数都需要单独测试。欢迎按[实验计划](CONTRIBUTING.md#experiments)提交结果。
 
-v0.5.0 为实验版本，词表和编码可能调整。仓库采用 [MIT 许可证](LICENSE)。
+v0.8.0 为实验版本，词表和编码可能调整。仓库采用 [MIT 许可证](LICENSE)。

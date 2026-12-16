@@ -9,13 +9,13 @@
 | 0.3 | Domain register and explicit compound trees | implemented |
 | 0.4 | 256 starter roots with IDs and IPA | implemented |
 | 0.5 | 1,024 roots, clause grammar, parallel examples, diagnostics | experimental |
-| 0.6 | Translation baseline and scope-aware semantic mapping | planned |
-| 0.7 | Searchable learning platform | planned |
-| 0.8 | Evaluate a 2,048-root inventory | planned |
+| 0.6 | [Controlled translation, scoped IDs and tokenization](spec/bridge.md) | implemented |
+| 0.7 | [Eight lessons and a searchable learning site](lessons/README.md) | implemented |
+| 0.8 | [2,048-root inventory and diagnostics](benchmarks/README.md) | experimental |
 | 0.9 | Compare learning, comprehension and expression across languages | planned |
 | 1.0 | Freeze reviewed forms and interoperability rules | proposed |
 
-## Before freezing v0.5 vocabulary
+## Before freezing the v0.8 vocabulary
 
 1. Collect blinded listening data for confusable pairs and compare 16 vs 20 letters with identical concept sets. The current distance penalties are provisional.
 2. Review the glosses with independent speakers. Add natural examples for roots missing from the parallel corpus and distinguish argument roles.

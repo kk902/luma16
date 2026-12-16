@@ -1,4 +1,4 @@
-"""Luma16 v0.5 reference grammar and binary codec, Python 3.9+."""
+"""Luma16 v0.8 reference grammar and binary codec, Python 3.9+."""
 import argparse
 import csv
 import json
