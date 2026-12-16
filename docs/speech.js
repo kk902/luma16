@@ -36,7 +36,7 @@ const speech = (() => {
       owner=control || document.getElementById("sound-"+syllable);
       if(owner)owner.classList.add("playing");
       status.textContent=syllable+"  /"+syllable.replace("y","j")+"/";
-      player.src="sounds/"+syllable+".wav";
+      player.src="sounds/"+syllable+".wav?v=phones2";
       player.defaultPlaybackRate=speed;
       player.playbackRate=speed;
       player.preservesPitch=true;

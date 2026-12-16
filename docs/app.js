@@ -124,7 +124,7 @@ function lab(i,form){
  '<div class="row">'+button("playSeries",t("顺序播放","Play all"),"primary")+'<select id="rate" aria-label="Playback speed"><option value="1">1×</option><option value="0.85">0.85×</option><option value="0.7">0.7×</option></select>'+
  '<label><input type="checkbox" id="repeatSound"> '+t("重复","Repeat")+'</label></div><output id="nowSound" aria-live="polite">—</output>'+
  '<div class="sound">'+sounds.map(s=>'<button type="button" id="sound-'+s+'" data-sound="'+s+'">'+s+'</button>').join("")+'</div>'+
- '<small>'+t("合成示范音 · 以 IPA 为准","Synthetic drill · check IPA")+'</small></div></div>';
+ '<small>'+t("合成示范音 · a、e、i、o、u 都是单元音，保持口型，不滑向另一个音。","Synthetic drill · Hold each vowel steady without a glide.")+'</small></div></div>';
  if(form===undefined)$("playSeries").closest(".panel").classList.add("voice-first");
  speech.setup();
  const el=(tag,value,cls="")=>{

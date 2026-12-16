@@ -27,7 +27,7 @@ function study(){
     const listening=task==="listen", recall=task==="recall";
     const arm=listening?(Math.random()<.5?"a":"b"):"standard";
     const session={schema:"luma-study/1",task,arm,lang,trials:[]};
-    if(listening)session.audio="kokoro-sara-1";
+    if(listening)session.audio="phones-2";
     const bank=words.filter(w=>w.kind==="noun" && (w.form.includes("-")===!recall));
     const deck=listening?shuffled(window.LUMA.listening).map(row=>{
       const pair=[row[arm+"1"],row[arm+"2"]];
@@ -53,7 +53,7 @@ function study(){
         '<div class="options">'+choices.map((w,i)=>button("choice"+i,label(w))).join("")+'</div><p id="notice" role="status"></p>';
       let since=performance.now();
       if(listening){
-        const clip=studyClip=new Audio("drill/"+answer+".wav?v=sara1");
+        const clip=studyClip=new Audio("drill/"+answer+".wav?v=phones2");
         clip.onended=()=>{
           if(studyClip!==clip)return;
           since=performance.now();
