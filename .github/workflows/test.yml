@@ -21,4 +21,5 @@ jobs:
       - run: python -m tools.site --check
       - run: node --check docs/app.js
       - run: node --check docs/study.js
+      - run: node --check docs/speech.js
       - run: python -m tools.conformance | node tests/interop.cjs

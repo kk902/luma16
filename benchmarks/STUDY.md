@@ -17,3 +17,5 @@ A research coordinator may collect voluntarily submitted exports, designate one 
 No human data are bundled. Before reporting comparative learning or fluency, recruit independent speakers, counterbalance items and tasks, match training time, test spoken production, and repeat after 1, 7 and 30 days. Report missing responses, absolute counts and uncertainty. Do not combine automated or repeated test sessions with participant data.
 
 目前没有真人实测结论。跨语言表达速度、口音适应、延迟记忆、未见词自由猜义和 AI 模型成本仍需独立研究。
+
+Listening exports identify the recording set. The scorer keeps older eSpeak results (legacy) separate from Kokoro (kokoro-sara-1). 录音更换前后的听辨成绩分开统计。

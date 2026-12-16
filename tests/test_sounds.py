@@ -20,3 +20,29 @@ class SoundTest(unittest.TestCase):
         for bad in [b"", bytes.fromhex("01060000000101"), bytes.fromhex("020600000000")]:
             with self.assertRaises(ValueError):
                 packed.unpack(bad)
+
+    def test_syllable_recordings(self):
+        import wave
+        import sys
+        from array import array
+        from luma16 import ROOT
+
+        recordings = set()
+        for syllable in sounds.SYLLABLES:
+            with self.subTest(syllable=syllable):
+                with wave.open(str(ROOT / "docs/sounds" / (syllable + ".wav"))) as wav:
+                    self.assertEqual((wav.getframerate(), wav.getnchannels(), wav.getsampwidth()),
+                                     (24000, 1, 2))
+                    raw = wav.readframes(wav.getnframes())
+                recordings.add(raw)
+                samples = array("h", raw)
+                if sys.byteorder == "big":
+                    samples.byteswap()
+                self.assertFalse(any(samples[:2400]))
+                self.assertFalse(any(samples[-2400:]))
+                self.assertLess(max(map(abs, samples)), 32767)
+                active = [x for x in samples if abs(x) > 65]
+                self.assertGreater(len(active), 2400)
+                rms = (sum(x*x for x in active)/len(active))**0.5
+                self.assertTrue(2000 < rms < 6000, rms)
+        self.assertEqual(len(recordings), 60)

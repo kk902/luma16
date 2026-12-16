@@ -23,7 +23,9 @@ def bundle(dest):
         raise ValueError("regenerate the site first")
     # Whitelist the public assets rather than archiving the working directory.
     static = {name: (site / name).read_bytes() for name in (
-        "index.html", "style.css", "app.js", "codec.js", "data.js", "study.js", "syllables.wav")}
+        "index.html", "style.css", "app.js", "codec.js", "speech.js", "data.js", "study.js", "syllables.wav")}
+    for clip in sorted((site / "sounds").glob("*.wav")):
+        static["sounds/" + clip.name] = clip.read_bytes()
     for clip in sorted((site / "drill").glob("*.wav")):
         static["drill/" + clip.name] = clip.read_bytes()
     data = {name: (ROOT / name).read_bytes() for name in (

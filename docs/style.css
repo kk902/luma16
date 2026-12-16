@@ -67,3 +67,10 @@ audio{width:100%}
 #trial progress{margin:6px 0}
 #trial .options{max-width:620px}
 @media(max-width:490px){nav a{padding:7px 6px}.board,.board>.stack,#parseForm{grid-template-columns:minmax(0,1fr)}}
+.sound button{background:var(--lav);padding:10px 0;font:600 17px/1.35 monospace;border:1px solid transparent;border-radius:9px}
+.sound button:is(:hover,:focus-visible){border-color:var(--blue)}
+.sound button.playing,#listenWord.playing{background:var(--lime);color:var(--ink);border-color:var(--blue)}
+#repeatSound{min-width:auto;width:18px;height:18px;vertical-align:middle;accent-color:var(--blue)}
+#nowSound,#wordSound{font:600 20px/1.4 system-ui;text-align:center;color:var(--blue)}
+#rate{padding:10px 5px}
+@media(max-width:880px){.voice-first{order:-1}}

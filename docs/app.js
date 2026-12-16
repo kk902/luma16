@@ -56,12 +56,14 @@ function wordList(term=""){
  $("query").value=term;
  let limit=24;
  function search(){
+   speech.stop();
    const key=$("query").value.trim().toLowerCase();
    const items=words.filter(w=>(!$("cat").value||$("cat").value===w.category)&&[w.form,w.id,w.en,w.zh].some(x=>x.toLowerCase().includes(key)));
    $("result").innerHTML='<p>'+items.length+t(" 个结果"," results")+'</p><div id="worddetail"></div><div class="grid">'+items.slice(0,limit).map(w=>
     '<button data-word="'+w.form+'" class="word"><small>'+w.id+' · '+w.kind+'</small><b>'+w.form+'</b>'+w[lang]+'</button>').join("")+'</div>'+(items.length>limit?'<div class="row">'+button("more",t("加载更多","Show more"))+'</div>':"");
    if($("more"))$("more").onclick=()=>{limit+=24;search()};
    document.querySelectorAll("[data-word]").forEach(b=>b.onclick=()=>{
+     speech.stop();
      const w=byForm.get(b.dataset.word), components=w.form.split("-");
      const ex=examples.find(r=>r.luma.split(" ").includes(w.form))||
        examples.find(r=>r.luma.split(/[ -]/).includes(w.form));
@@ -69,7 +71,8 @@ function wordList(term=""){
      $("worddetail").innerHTML='<section class="panel stack"><h2>'+w.form+' · '+w.ipa+'</h2><p>'+w.zh+' / '+w.en+'</p>'+
        (components.length>1?'<div>'+components.map(c=>c+' ('+byForm.get(c)[lang]+')').join(" + ")+' · '+relations[w.form].join(", ")+'</div>':"")+
        (ex?'<div>'+ex.luma+' · '+ex[lang]+'</div>':'<div>'+t("句型练习","Syntax drill")+' · '+practice+'</div>')+
-       button("inspectWord",t("查看语法树","Inspect grammar"))+'</section>';
+       '<div class="row">'+button("listenWord",t("分音节听","Play syllables"),"primary")+'<output id="wordSound"></output></div>'+button("inspectWord",t("查看语法树","Inspect grammar"))+'</section>';
+     speech.bindWord(w.form);
      $("inspectWord").onclick=()=>{location.hash=ex?"lab/"+examples.indexOf(ex):"lab/"+w.form};
      $("worddetail").scrollIntoView({block:"nearest"});
    });
@@ -117,7 +120,13 @@ function lab(i,form){
  '<form class="stack" id="parseForm"><input id="edit" aria-label="Luma16" spellcheck="false" autocomplete="off" autocapitalize="none"><div class="row">'+button("runparse",t("分析并编码","Parse and encode"),"primary")+'</div></form>'+
  '<label for="frame">HEX</label><textarea id="frame" rows="3" spellcheck="false"></textarea>'+button("decode",t("从字节还原","Decode bytes"))+
  '<div id="syntax" class="stack" aria-live="polite"></div></div>'+
- '<div class="panel stack"><h2>'+t("60 个音节","60 syllables")+'</h2><audio controls src="syllables.wav"></audio><small>'+t("合成示范音 · 以 IPA 为准","Synthetic drill · check IPA")+'</small><div class="sound">'+sounds.map(s=>'<span>'+s+'</span>').join("")+'</div></div></div>';
+ '<div class="panel stack"><h2>'+t("60 个音节","60 syllables")+'</h2><p>'+t("点音节单独听。勾选重复后，点任意音节循环跟读。","Tap a syllable. Enable repeat to practise it in a loop.")+'</p>'+
+ '<div class="row">'+button("playSeries",t("顺序播放","Play all"),"primary")+'<select id="rate" aria-label="Playback speed"><option value="1">1×</option><option value="0.85">0.85×</option><option value="0.7">0.7×</option></select>'+
+ '<label><input type="checkbox" id="repeatSound"> '+t("重复","Repeat")+'</label></div><output id="nowSound" aria-live="polite">—</output>'+
+ '<div class="sound">'+sounds.map(s=>'<button type="button" id="sound-'+s+'" data-sound="'+s+'">'+s+'</button>').join("")+'</div>'+
+ '<small>'+t("合成示范音 · 以 IPA 为准","Synthetic drill · check IPA")+'</small></div></div>';
+ if(form===undefined)$("playSeries").closest(".panel").classList.add("voice-first");
+ speech.setup();
  const el=(tag,value,cls="")=>{
    const n=document.createElement(tag);
    n.textContent=value;n.className=cls;return n;
@@ -148,6 +157,7 @@ function lab(i,form){
  }
 }
 function route(){
+ speech.stop();
  stopStudyAudio();
  const [page,id]=location.hash.slice(1).split("/");
  const tab=Object.hasOwn(tabs,page)?page:"learn";

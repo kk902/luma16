@@ -42,17 +42,20 @@ def validate(packet):
             seen.add(item)
     if len(seen) != len(trials):
         raise ValueError("repeated item")
-    return task, arm, lang
+    audio = packet.get("audio", "legacy") if task == "listen" else None
+    if audio not in (None, "legacy", "kokoro-sara-1") or (task == "listen" and audio is None):
+        raise ValueError("unknown recording set")
+    return task, arm, lang, audio
 
 
 def aggregate(packets):
     groups = defaultdict(list)
     for packet in packets:
         groups[validate(packet)].extend(packet["trials"])
-    return [{"task": task, "arm": arm, "lang": lang, "sessions": len(rows)//8,
+    return [{"task": task, "arm": arm, "lang": lang, "audio": audio, "sessions": len(rows)//8,
              "correct": sum(r["choice"] == r["item"] for r in rows),
              "trials": len(rows), "median_ms": median(r["ms"] for r in rows)}
-            for (task, arm, lang), rows in sorted(groups.items())]
+            for (task, arm, lang, audio), rows in sorted(groups.items())]
 
 
 if __name__ == "__main__":
